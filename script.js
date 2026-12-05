@@ -44,10 +44,10 @@ const PLACES = [
   }
 ];
 
-const GUESS_RIGHT = "You're right! But the photos can't tell you why. Let me show you what they didn't catch.";
-const GUESS_WRONG = "Not here. It's actually Seljalandsfoss. Let me show you what the photos didn't catch.";
+const GUESS_RIGHT = "You're right! But my photos can't tell you why. Let me show you what they didn't catch.";
+const GUESS_WRONG = "Not here. It's actually Seljalandsfoss. Let me show you what my photos didn't catch.";
 
-const PHOTO_09 = { src: 'photos/soaked.jpg', caption: 'What the photos never show.' };
+const PHOTO_09 = { src: 'photos/soaked.jpg', caption: 'Soaked. Freezing. Laughing.' };
 
 const GALLERIES = {
   '08': [
