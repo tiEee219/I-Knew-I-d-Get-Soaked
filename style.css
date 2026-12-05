@@ -1296,11 +1296,11 @@ p {
 .about {
   position: relative;
   width: calc(1340 * var(--px));
-  transform: translateY(calc(24 * var(--px))) scale(0.97);
+  transform: translateY(calc(24 * var(--px))) scale(0.87);
   transition: transform 0.7s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 .modal.open .about {
-  transform: none;
+  transform: scale(0.9);
 }
 .about-page {
   position: relative;
@@ -1327,7 +1327,7 @@ p {
 }
 .about-page h2 {
   font-size: calc(54 * var(--px));
-  margin: calc(2 * var(--px)) 0 calc(26 * var(--px));
+  margin: calc(2 * var(--px)) 0 calc(48 * var(--px));
 }
 .about-page .btn {
   margin-top: calc(24 * var(--px));
@@ -1336,7 +1336,7 @@ p {
 .notes {
   display: grid;
   grid-template-columns: 11fr 9fr;
-  align-items: start;
+  align-items: stretch;
   gap: calc(46 * var(--px));
   text-align: left;
 }
@@ -1369,7 +1369,6 @@ p {
   color: #d9806a;
 }
 .note.cool {
-  margin-top: calc(34 * var(--px));
   background: #edf3f8;
   transform: rotate(1.2deg);
 }
@@ -1378,7 +1377,7 @@ p {
 }
 
 .ask-kicker {
-  margin-top: calc(34 * var(--px));
+  margin-top: calc(26 * var(--px));
 }
 .about-ask {
   max-width: calc(860 * var(--px));
@@ -1402,7 +1401,7 @@ p {
   margin-top: calc(12 * var(--px));
 }
 .about-credit {
-  margin-top: calc(20 * var(--px));
+  margin-top: calc(14 * var(--px));
   font-size: calc(18 * var(--px));
   color: var(--ink-soft);
 }
