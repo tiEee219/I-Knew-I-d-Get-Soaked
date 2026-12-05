@@ -1335,7 +1335,7 @@ p {
 
 .notes {
   display: grid;
-  grid-template-columns: 11fr 9fr;
+  grid-template-columns: 11fr 8.5fr;
   align-items: stretch;
   gap: calc(46 * var(--px));
   text-align: left;
@@ -1349,6 +1349,7 @@ p {
               0 calc(12 * var(--px)) calc(24 * var(--px)) rgba(60, 40, 25, 0.12);
 }
 .note .lead {
+  text-wrap: balance;
   margin-bottom: calc(18 * var(--px));
   font-size: calc(23 * var(--px));
   font-weight: 600;
