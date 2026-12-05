@@ -70,8 +70,7 @@ const GALLERIES = {
 
 const NEXT_BUTTONS = {
   '08': '#btn-keep-going',
-  '09': '#btn-afterwards',
-  '10': '#btn-to-present'
+  '09': '#btn-afterwards'
 };
 
 const GO_TO = {
@@ -722,15 +721,17 @@ function waitForPhotos(scene, callAt, nextAt) {
   wait(callAt, function () {
     if (!seenPhotos[scene]) photoBtn.classList.add('call');
   });
-  showAfter(nextAt, $(NEXT_BUTTONS[scene]));
+  if (nextAt) showAfter(nextAt, $(NEXT_BUTTONS[scene]));
 }
 
 function openScenePhotos(scene) {
   seenPhotos[scene] = true;
   $('#photo-btn-' + scene).classList.remove('call');
-  afterLightbox = function () {
-    wait(1000, function () { show($(NEXT_BUTTONS[scene])); });
-  };
+  if (NEXT_BUTTONS[scene]) {
+    afterLightbox = function () {
+      wait(1000, function () { show($(NEXT_BUTTONS[scene])); });
+    };
+  }
   openGallery(GALLERIES[scene]);
 }
 
@@ -762,11 +763,40 @@ polaroid09.addEventListener('click', function () {
   openBig(PHOTO_09);
 });
 
+const picks = [$('#pick-view'), $('#pick-soaked')];
+
 sceneStart.s10 = function () {
+  $('#choice-10').classList.remove('open');
+  $('#s10').classList.remove('choosing');
+  picks.forEach(function (pick) {
+    pick.classList.remove('done', 'faded');
+  });
+  hide($('#say-10a'));
+  hide($('#say-10b'));
+  hide($('#say-10c'));
+  hide($('#btn-to-present'));
   showAfter(1000, $('#say-10'));
-  showAfter(2500, $('#say-10b'));
-  waitForPhotos('10', 5000, 9000);
+  wait(5500, function () {
+    $('#choice-10').classList.add('open');
+    $('#s10').classList.add('choosing');
+  });
+  waitForPhotos('10', 7000);
 };
+
+function choosePhoto(chosen, reply) {
+  picks.forEach(function (pick) {
+    pick.classList.add('done');
+    if (pick !== chosen) pick.classList.add('faded');
+  });
+  $('#say-10a').textContent = reply;
+  showAfter(400, $('#say-10a'));
+  showAfter(1400, $('#say-10b'));
+  showAfter(2900, $('#say-10c'));
+  showAfter(4900, $('#btn-to-present'));
+}
+
+picks[0].addEventListener('click', function () { choosePhoto(picks[0], 'Me too.'); });
+picks[1].addEventListener('click', function () { choosePhoto(picks[1], "I didn't."); });
 
 sceneStart.s11 = function () {
   $('#ending').classList.remove('show');

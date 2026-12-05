@@ -358,6 +358,9 @@ p {
 #say-10b {
   rotate: 1.5deg;
 }
+#say-10c {
+  rotate: -0.5deg;
+}
 .label.ask {
   padding: calc(14 * var(--px)) calc(42 * var(--px)) calc(16 * var(--px));
   font-size: calc(34 * var(--px));
@@ -835,22 +838,77 @@ p {
   font-size: calc(24 * var(--px));
 }
 
-.lightbox {
+.lightbox,
+.choice {
   position: absolute;
   inset: 0;
-  z-index: 25;
   background: rgba(30, 22, 17, 0.62);
-  backdrop-filter: blur(calc(6 * var(--px)));
-  -webkit-backdrop-filter: blur(calc(6 * var(--px)));
   opacity: 0;
   visibility: hidden;
-  cursor: var(--cursor-hand);
   transition: opacity 0.5s, visibility 0s 0.5s;
 }
-.lightbox.open {
+.lightbox.open,
+.choice.open {
   opacity: 1;
   visibility: visible;
   transition: opacity 0.5s;
+}
+.choice {
+  z-index: 20;
+  backdrop-filter: blur(calc(10 * var(--px)));
+  -webkit-backdrop-filter: blur(calc(10 * var(--px)));
+}
+#btn-to-present {
+  z-index: 21;
+}
+#s10 .photo-btn {
+  z-index: 21;
+  transform-origin: 0 100%;
+  transition: scale 0.5s ease;
+}
+#s10.choosing .photo-btn {
+  scale: 0.85;
+}
+.pick {
+  width: calc(330 / 1920 * 100%);
+  padding: calc(14 * var(--px)) calc(14 * var(--px)) calc(54 * var(--px));
+  transform: rotate(-4deg);
+  transition: transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.pick.land {
+  width: calc(460 / 1920 * 100%);
+  transform: rotate(4deg);
+}
+.choice.open .pick {
+  animation: pop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) 0.3s backwards;
+}
+.choice.open .pick.land {
+  animation-delay: 0.45s;
+}
+.pick:hover {
+  transform: rotate(0deg) scale(1.06);
+}
+.pick.done {
+  pointer-events: none;
+}
+.pick::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fffdf8;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+.pick.faded::after {
+  opacity: 0.6;
+}
+
+.lightbox {
+  z-index: 25;
+  backdrop-filter: blur(calc(6 * var(--px)));
+  -webkit-backdrop-filter: blur(calc(6 * var(--px)));
+  cursor: var(--cursor-hand);
 }
 .lightbox-inner {
   position: relative;
@@ -1224,8 +1282,8 @@ p {
 }
 .ending .tape {
   left: auto;
-  right: calc(-30 * var(--px));
-  top: calc(-8 * var(--px));
+  right: calc(-52 * var(--px));
+  top: calc(-14 * var(--px));
   transform: rotate(32deg);
 }
 .end-1,
@@ -1316,7 +1374,7 @@ p {
 }
 .about-page .tape.t1 {
   left: calc(40 * var(--px));
-  top: calc(-12 * var(--px));
+  top: calc(-14 * var(--px));
   transform: rotate(-32deg);
 }
 .about-page .tape.t2 {
