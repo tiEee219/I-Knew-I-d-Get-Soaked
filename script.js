@@ -123,18 +123,56 @@ const loops = {};
 const effects = {};
 let soundOn = false;
 let muted = false;
+let audioContext = null;
 
 function makeAudio(file, isLoop) {
   const audio = new Audio(file);
   audio.loop = isLoop;
   audio.volume = 0;
   audio.level = 0;
+  audio.gain = null;
   audio.broken = false;
   audio.addEventListener('error', function () {
     audio.broken = true;
   });
   return audio;
 }
+
+function setVolume(audio, value) {
+  if (audio.gain) {
+    audio.gain.gain.value = value;
+  } else {
+    audio.volume = value;
+  }
+}
+
+function connectAudio(audio) {
+  const source = audioContext.createMediaElementSource(audio);
+  audio.gain = audioContext.createGain();
+  audio.gain.gain.value = audio.volume;
+  source.connect(audio.gain);
+  audio.gain.connect(audioContext.destination);
+  audio.volume = 1;
+}
+
+function unlockAudio() {
+  if (audioContext) {
+    if (audioContext.state !== 'running') audioContext.resume();
+    return;
+  }
+  const AudioContextType = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextType) return;
+  if (navigator.audioSession) navigator.audioSession.type = 'playback';
+  audioContext = new AudioContextType();
+  for (const name in loops) {
+    connectAudio(loops[name]);
+  }
+  for (const name in effects) {
+    connectAudio(effects[name]);
+  }
+}
+
+document.addEventListener('click', unlockAudio, true);
 
 for (const name in LOOP_FILES) {
   loops[name] = makeAudio(LOOP_FILES[name], true);
@@ -163,7 +201,7 @@ function fadeSound(name, target, time) {
     } else {
       audio.level = start + (target - start) * t * t;
     }
-    audio.volume = muted ? 0 : audio.level;
+    setVolume(audio, muted ? 0 : audio.level);
     if (step >= steps) {
       clearInterval(audio.fadeTimer);
       if (target === 0) audio.pause();
@@ -181,14 +219,14 @@ function playEffect(name, volume) {
   const audio = effects[name];
   if (audio.broken || !soundOn || muted) return;
   audio.currentTime = 0;
-  audio.volume = volume;
+  setVolume(audio, volume);
   audio.play().catch(function () {});
 }
 
 function toggleMute() {
   muted = !muted;
   for (const name in loops) {
-    loops[name].volume = muted ? 0 : loops[name].level;
+    setVolume(loops[name], muted ? 0 : loops[name].level);
   }
   $('#mute').classList.toggle('off', muted);
 }
