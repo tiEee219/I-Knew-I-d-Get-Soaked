@@ -1357,15 +1357,15 @@ p {
 .about {
   position: relative;
   width: calc(1340 * var(--px));
-  transform: translateY(calc(24 * var(--px))) scale(0.87);
+  transform: translateY(calc(24 * var(--px))) scale(0.82);
   transition: transform 0.7s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 .modal.open .about {
-  transform: scale(0.9);
+  transform: scale(0.85);
 }
 .about-page {
   position: relative;
-  padding: calc(46 * var(--px)) calc(80 * var(--px)) calc(30 * var(--px));
+  padding: calc(40 * var(--px)) calc(80 * var(--px)) calc(26 * var(--px));
   text-align: center;
   background:
     repeating-linear-gradient(180deg, transparent 0 calc(43 * var(--px)), rgba(160, 190, 215, 0.18) calc(43 * var(--px)) calc(45 * var(--px))),
@@ -1388,7 +1388,7 @@ p {
 }
 .about-page h2 {
   font-size: calc(54 * var(--px));
-  margin: calc(2 * var(--px)) 0 calc(48 * var(--px));
+  margin: calc(2 * var(--px)) 0 calc(40 * var(--px));
 }
 .about-page .btn {
   margin-top: calc(24 * var(--px));
@@ -1459,7 +1459,7 @@ p {
   text-underline-offset: calc(8 * var(--px));
 }
 .end-kicker {
-  margin-top: calc(30 * var(--px));
+  margin-top: calc(24 * var(--px));
   font-size: calc(26 * var(--px));
   font-weight: 700;
 }

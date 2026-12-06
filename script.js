@@ -814,11 +814,11 @@ sceneStart.s10 = function () {
   hide($('#say-10c'));
   hide($('#btn-to-present'));
   showAfter(1000, $('#say-10'));
-  wait(5500, function () {
+  wait(6000, function () {
     $('#choice-10').classList.add('open');
     $('#s10').classList.add('choosing');
   });
-  waitForPhotos('10', 7000);
+  waitForPhotos('10', 7500);
 };
 
 function choosePhoto(chosen, reply) {
