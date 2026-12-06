@@ -855,7 +855,7 @@ sceneStart.s11 = function () {
   wait(6400, function () { $('#end-2').classList.add('show'); });
   wait(10200, function () { $('#end-3').classList.add('show'); });
   wait(12800, function () { $('#end-4').classList.add('show'); });
-  wait(15800, function () { show($('#btn-end')); });
+  wait(14300, function () { show($('#btn-end')); });
 
   wait(7300, function () { setSounds(SCENE_SOUNDS.room, 5000); });
 };
