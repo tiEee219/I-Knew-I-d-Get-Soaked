@@ -1449,6 +1449,9 @@ p {
   font-weight: 500;
   line-height: 1.6;
 }
+.about-ask + .about-ask {
+  max-width: none;
+}
 .about-ask em {
   font-style: normal;
   text-decoration: underline wavy rgba(238, 159, 134, 0.8);
