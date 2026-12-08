@@ -598,7 +598,7 @@ let allSeenShown = false;
 
 PLACES.forEach(function (place, i) {
   const sticker = document.createElement('button');
-  sticker.className = 'hot hot-part sticker pos';
+  sticker.className = 'hot hot-part sticker placed';
   sticker.style.cssText = '--x:' + place.box[0] + ';--y:' + place.box[1] + ';--w:' + place.box[2] + ';--h:' + place.box[3];
   sticker.setAttribute('aria-label', place.name);
   sticker.innerHTML = '<img src="images/parts/map-' + place.img + '.png" alt="">';
