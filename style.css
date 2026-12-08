@@ -921,7 +921,6 @@ p {
 
 .polaroid.big {
   width: max-content;
-  cursor: var(--cursor-hand);
   transform: rotate(-2deg);
   animation: pop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) both;
 }
@@ -1078,7 +1077,7 @@ p {
   border: 0;
   background: none;
   font-family: var(--font);
-  cursor: pointer;
+  cursor: var(--cursor-hand);
   transition: scale 0.3s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.7s ease;
 }
 .bubble-btn svg,
@@ -1392,7 +1391,7 @@ p {
   margin: calc(2 * var(--px)) 0 calc(40 * var(--px));
 }
 .about-page .btn {
-  margin-top: calc(24 * var(--px));
+  margin-top: calc(12 * var(--px));
 }
 
 .notes {
@@ -1463,9 +1462,6 @@ p {
   margin-top: calc(24 * var(--px));
   font-size: calc(26 * var(--px));
   font-weight: 700;
-}
-.about-page .end-kicker + .btn {
-  margin-top: calc(12 * var(--px));
 }
 .about-credit {
   margin-top: calc(14 * var(--px));

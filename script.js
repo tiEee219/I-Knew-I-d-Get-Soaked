@@ -516,7 +516,7 @@ function steam(canvas) {
       const fadeIn = Math.min(1, (H * 1.05 - p.y) / (H * 0.15));
       const fadeOut = Math.min(1, (p.y - H * 0.45) / (H * 0.15));
       const a = p.alpha * Math.max(0, fadeIn) * Math.max(0, fadeOut);
-      if (!(a > 0)) return;
+      if (a <= 0) return;
 
       const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size);
       glow.addColorStop(0, 'rgba(255, 244, 232, ' + a + ')');
@@ -592,7 +592,7 @@ $('#hot-phone').addEventListener('mouseleave', function () {
 
 const LABEL_TILTS = [-2, 1.5, -1, 2, -1.5];
 const GUESS_AFTER = 3;
-const visited = new Set();
+const visited = [];
 let guessMode = false;
 let allSeenShown = false;
 
@@ -620,10 +620,10 @@ PLACES.forEach(function (place, i) {
 sceneStart.s02 = function () {
   $('#guess-modal').classList.remove('open');
   $('#all-seen-modal').classList.remove('open');
-  $('#s02').classList.toggle('can-guess', visited.size >= GUESS_AFTER);
-  $('#visit-count').textContent = visited.size + ' of ' + PLACES.length + ' places visited';
+  $('#s02').classList.toggle('can-guess', visited.length >= GUESS_AFTER);
+  $('#visit-count').textContent = visited.length + ' of ' + PLACES.length + ' places visited';
 
-  if (visited.size === PLACES.length && !allSeenShown && !guessMode) {
+  if (visited.length === PLACES.length && !allSeenShown && !guessMode) {
     allSeenShown = true;
     schedule(250, function () { $('#all-seen-modal').classList.add('open'); });
   }
@@ -638,7 +638,7 @@ function clickPlace(place) {
     }
     $('#guess-modal').classList.add('open');
   } else {
-    visited.add(place.name);
+    if (visited.indexOf(place.name) === -1) visited.push(place.name);
     openMemory(place);
   }
 }
