@@ -27,7 +27,7 @@ const PLACES = [
   {
     name: 'Vík', img: 'vik',
     box: [1014, 758, 327, 212], label: [1176, 998],
-    thought: "Reynisfjara had a feel of the end of the world about it, with its black sands and huge basalt columns. The waves were stronger than we'd expected, chasing us back several times. We built a small cairn by the shore, then walked over to the little red-roofed church. Standing up there, I felt kind of lonely.",
+    thought: "Reynisfjara made me feel like I'd reached the end of the world, with its black sands and huge basalt columns. The waves were stronger than we'd expected, chasing us back several times. We built a small cairn by the shore, then walked over to the little red-roofed church. Standing up there, I felt kind of lonely.",
     photos: ['photos/vik-2.jpg', 'photos/vik-1.jpg', 'photos/vik-3.jpg', 'photos/vik-4.jpg']
   },
   {
@@ -834,7 +834,7 @@ function choosePhoto(chosen, reply) {
 }
 
 picks[0].addEventListener('click', function () { choosePhoto(picks[0], 'Me too.'); });
-picks[1].addEventListener('click', function () { choosePhoto(picks[1], "I didn't."); });
+picks[1].addEventListener('click', function () { choosePhoto(picks[1], "I didn't post this one."); });
 
 sceneStart.s11 = function () {
   $('#ending').classList.remove('is-shown');
