@@ -29,7 +29,6 @@ h1, h2, h3 {
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.01em;
-  color: var(--ink);
 }
 
 p {
@@ -108,7 +107,6 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
   pointer-events: none;
 }
 
@@ -223,7 +221,6 @@ p {
   height: 0.85em;
   margin-left: 0.15em;
   vertical-align: -0.12em;
-  color: var(--ink);
   overflow: visible;
 }
 .btn .arrow.back {
@@ -333,7 +330,6 @@ p {
 .label {
   font-size: calc(26 * var(--px));
   font-weight: 500;
-  color: var(--ink);
   white-space: nowrap;
   padding: calc(8 * var(--px)) calc(26 * var(--px)) calc(10 * var(--px));
   rotate: -2deg;
@@ -430,8 +426,6 @@ p {
 
 .doodle {
   position: absolute;
-  width: calc(48 * var(--px));
-  height: calc(48 * var(--px));
   overflow: visible;
   color: var(--ink);
   pointer-events: none;
@@ -542,7 +536,6 @@ p {
   color: var(--ink-soft);
 }
 .btn-start {
-  display: inline-block;
   margin-top: calc(40 * var(--px));
   font-size: calc(36 * var(--px));
   padding: calc(14 * var(--px)) calc(70 * var(--px)) calc(16 * var(--px));
@@ -814,7 +807,6 @@ p {
 
 .polaroid-inline {
   z-index: 6;
-  width: calc(330 / 1920 * 100%);
   padding: calc(14 * var(--px)) calc(14 * var(--px)) 0;
   opacity: 0;
   pointer-events: none;
@@ -913,7 +905,6 @@ p {
 }
 .lightbox-inner {
   position: relative;
-  width: 100%;
   height: 100%;
   display: grid;
   place-items: center;
@@ -1125,7 +1116,6 @@ p {
   width: 85%;
   font-size: calc(32 * var(--px));
   line-height: 1.15;
-  text-align: center;
   color: #5f7489;
 }
 .say-bubble {
