@@ -865,7 +865,6 @@ $('#btn-end').addEventListener('click', function () {
 });
 
 $('#btn-replay').addEventListener('click', function () {
-  location.hash = '';
   location.reload();
 });
 
@@ -897,13 +896,4 @@ for (const id in GO_TO) {
   });
 }
 
-const startId = location.hash.slice(1);
-const startScene = document.getElementById(startId);
-
-if (startScene && startScene.classList.contains('scene') && startId !== 's01') {
-  soundOn = true;
-  $('#intro').classList.add('gone');
-  goToScene(startId);
-} else {
-  goToScene('s01');
-}
+goToScene('s01');
