@@ -119,8 +119,6 @@ const SOUND_FADE_TIME = {
   drive: 4000
 };
 
-const QUICK_EFFECTS = ['click', 'swipe'];
-
 const loops = {};
 const effects = {};
 const effectBuffers = {};
@@ -173,20 +171,21 @@ function unlockAudio() {
   for (const name in effects) {
     connectAudio(effects[name]);
   }
-  QUICK_EFFECTS.forEach(loadEffect);
+  const soundData = window.SOUND_DATA || {};
+  for (const name in soundData) {
+    loadEffect(name, soundData[name]);
+  }
 }
 
-function loadEffect(name) {
-  fetch(EFFECT_FILES[name])
-    .then(function (response) {
-      return response.arrayBuffer();
-    })
-    .then(function (data) {
-      audioContext.decodeAudioData(data, function (buffer) {
-        effectBuffers[name] = buffer;
-      }, function () {});
-    })
-    .catch(function () {});
+function loadEffect(name, text) {
+  const raw = atob(text);
+  const bytes = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) {
+    bytes[i] = raw.charCodeAt(i);
+  }
+  audioContext.decodeAudioData(bytes.buffer, function (buffer) {
+    effectBuffers[name] = buffer;
+  }, function () {});
 }
 
 document.addEventListener('click', unlockAudio, true);
