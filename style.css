@@ -1350,6 +1350,7 @@ p {
 }
 
 #about {
+  align-content: center;
   background: rgba(36, 25, 19, 0.5);
   backdrop-filter: blur(calc(14 * var(--px)));
   -webkit-backdrop-filter: blur(calc(14 * var(--px)));
@@ -1396,9 +1397,9 @@ p {
 
 .notes {
   display: grid;
-  grid-template-columns: 10.5fr 9fr;
+  grid-template-columns: 51fr 49fr;
   align-items: stretch;
-  gap: calc(46 * var(--px));
+  gap: calc(32 * var(--px));
   text-align: left;
 }
 .note {
@@ -1440,7 +1441,7 @@ p {
 }
 
 .ask-kicker {
-  margin-top: calc(26 * var(--px));
+  margin-top: calc(20 * var(--px));
 }
 .about-ask {
   max-width: calc(860 * var(--px));
@@ -1459,12 +1460,12 @@ p {
   text-underline-offset: calc(8 * var(--px));
 }
 .end-kicker {
-  margin-top: calc(24 * var(--px));
+  margin-top: calc(18 * var(--px));
   font-size: calc(26 * var(--px));
   font-weight: 700;
 }
 .about-credit {
-  margin-top: calc(14 * var(--px));
+  margin-top: calc(22 * var(--px));
   font-size: calc(18 * var(--px));
   color: var(--ink-soft);
 }
