@@ -1397,7 +1397,6 @@ p {
   padding: calc(32 * var(--px)) calc(34 * var(--px)) calc(26 * var(--px));
   font-size: calc(20 * var(--px));
   line-height: 1.55;
-  text-wrap: pretty;
   box-shadow: 0 calc(3 * var(--px)) calc(5 * var(--px)) rgba(60, 40, 25, 0.1),
               0 calc(12 * var(--px)) calc(24 * var(--px)) rgba(60, 40, 25, 0.12);
 }
