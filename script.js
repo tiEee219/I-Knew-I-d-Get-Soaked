@@ -165,11 +165,13 @@ function unlockAudio() {
   if (!AudioContextType) return;
   if (navigator.audioSession) navigator.audioSession.type = 'playback';
   audioContext = new AudioContextType();
-  for (const name in loops) {
-    connectAudio(loops[name]);
-  }
-  for (const name in effects) {
-    connectAudio(effects[name]);
+  if (location.protocol !== 'file:') {
+    for (const name in loops) {
+      connectAudio(loops[name]);
+    }
+    for (const name in effects) {
+      connectAudio(effects[name]);
+    }
   }
   const soundData = window.SOUND_DATA || {};
   for (const name in soundData) {
